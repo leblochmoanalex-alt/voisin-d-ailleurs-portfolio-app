@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for both travelers and hosts",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "city": { "type": "string" },
+        "bio": { "type": "string" },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "interests": { "type": "array", "items": { "type": "string" } },
+        "vibes": { "type": "array", "items": { "type": "string" } },
+        "profilePicture": { "type": "string" },
+        "isHost": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "age", "isHost"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "A stay or activity offered by a host",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hostId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["daily life", "food", "volunteering"] },
+        "duration": { "type": "string" },
+        "price": { "type": "number" },
+        "liveMyLife": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "title", "type", "price"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A reservation for an experience",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "travelerUid": { "type": "string" },
+        "experienceId": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "totalPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["travelerUid", "experienceId", "hostUid", "startDate", "endDate", "status"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A message in a chat conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderUid", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/experiences/{experienceId}": {
+      "schema": "Experience",
+      "description": "Listings for stays and activities"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Reservations"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages"
+    }
+  }
+}
